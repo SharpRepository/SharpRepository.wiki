@@ -6,6 +6,11 @@ New to SharpRepository? Check out the [[Getting Started]] page first.
 
 ## General Features
 
+* Entity Framework, RavenDb, Db4o, Xml and InMemory Implementations
+* AppFabric, Memcache and System.Runtime.Caching Caching Options
+* Traits which promote Interface Segregation Principle (ISP)
+* Testable, DDD-style Specifications
+* Batching
 
 ## Samples
 The source code contains includes unit tests, integration tests and additional samples. To view, download the source code, open the SharpRepository.sln solution and review the following projects: SharpRepository.Samples, SharpRepository.Tests.Integration and SharpRepository.Tests.
