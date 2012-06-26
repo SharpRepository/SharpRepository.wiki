@@ -3,7 +3,7 @@
 
 SharpRepository is a generic repository written in c# which includes support for various relational, document and object databases including Entity Framework, RavenDB, and Db4o. #Repository includes Xml and InMemory repository implementations as well. #Repository offers built-in caching options for AppFabric, Memcache and standard System.Runtime.Caching. #Repository also supports Specifications, FetchStrategies, Batches and Traits.
 
-## Why use AutoMapper?
+## Why use SharpRepository?
 
 Let's keep things simple. The Repository pattern is a facade that abstracts away the technical concerns of your persistence implementation by offering a collection-like interface for managing domain objects.         
         
@@ -14,7 +14,6 @@ For more information on the Repository Pattern:
 * http://domaindrivendesign.org/books/#DDD
 * http://martinfowler.com/eaaCatalog/repository.html
 * http://msdn.microsoft.com/en-us/library/ff649690.aspx
-
 
 ## How do I use SharpRepository?
 
