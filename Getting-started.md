@@ -1,7 +1,7 @@
 # Getting Started
 ## What is SharpRepository?
 
-SharpRepository is a generic repository written in c# which includes support for various relational, document and object databases including Entity Framework, RavenDB, and Db4o as well as Xml and InMemory implementations. #Repository offers built-in caching options for AppFabric, Memcache and standard System.Runtime.Caching. #Repository also supports Specifications, FetchStrategies, Batches and Traits.
+SharpRepository is a generic repository written in c# which includes support for various relational, document and object databases including Entity Framework, RavenDB, and Db4o. #Repository includes Xml and InMemory repository implementations as well. #Repository offers built-in caching options for AppFabric, Memcache and standard System.Runtime.Caching. #Repository also supports Specifications, FetchStrategies, Batches and Traits.
 
 ## Why use SharpRepository?
 
