@@ -15,7 +15,7 @@ Start by defining your entity type, e.g. Order, which will be managed by the rep
 
     public class Order    
     {
-       public int OrderId{ get; set; }
+       public int OrderId { get; set; }
        public string Name { get; set; }
     }
 
