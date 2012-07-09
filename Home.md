@@ -7,7 +7,7 @@ New to SharpRepository? Check out the [[Getting Started]] page first.
 ## General Features
 
 * Entity Framework, RavenDb, MongoDb, Db4o, Xml and InMemory Implementations
-* AppFabric, Memcache and System.Runtime.Caching Caching Options
+* AppFabric, Memcached and System.Runtime.Caching Caching Options
 * Traits which promote Interface Segregation Principle (ISP)
 * Testable, DDD-style Specifications
 * Batching
