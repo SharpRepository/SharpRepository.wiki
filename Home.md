@@ -8,6 +8,7 @@ New to SharpRepository? Check out the [[Getting Started]] page first.
 
 * Entity Framework, RavenDb, MongoDb, Db4o, Xml and InMemory Implementations
 * AppFabric, Memcached and System.Runtime.Caching Caching Options
+* Caching strategy implementations include Write-Through Caching, Generational Caching, as well as a simple Timeout Caching approach
 * Traits which promote Interface Segregation Principle (ISP)
 * Testable, DDD-style Specifications
 * Batching
