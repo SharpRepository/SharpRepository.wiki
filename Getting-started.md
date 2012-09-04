@@ -7,7 +7,7 @@ SharpRepository is a generic repository written in c# which includes support for
 
 The Repository pattern is a facade that abstracts away the technical concerns of your persistence implementation by offering a collection-like interface for managing domain objects.  
 
-Following this pattern, SharpRepository is a persistent ignorant seam which sits between your application and data access layer. By offering the needed separation of concerns, SharpRepository offers the ability to unit test against mocks as opposed to intergration testing against the database itself and SharpRepository provides numerous persistence implementations (EF, RavenDb, etc) which can be swapped based on project needs. 
+Following this pattern, SharpRepository is a persistent ignorant seam which sits between your application and data access layer. By offering the needed separation of concerns, SharpRepository offers the ability to unit test against mocks as opposed to integration testing against the database itself and SharpRepository provides numerous persistence implementations (EF, RavenDb, etc) which can be swapped based on project needs. 
 
 ## How do I use SharpRepository?
 
