@@ -21,7 +21,7 @@ Start by defining your entity type, e.g. Order, which will be managed by the rep
 
 Once you have your Order type, and a reference to SharpRepository, you can instantiate your generic repository of type Order. In the example here, we're using the InMemoryRepository implementation. 
 
-    var repo = new InMemoryRepository<Order, int>();
+    var repo = new InMemoryRepository<Order>();
 
 The most basic repository operations are CRUD (create, read, update, delete). 
 
@@ -48,5 +48,23 @@ The most basic repository operations are CRUD (create, read, update, delete).
     repo.Delete(update);
     var delete = repo.Get(expectedOrderId);
     delete.ShouldBeNull();  
+
+Next you can query your repository to find an entity or multiple entities.
+
+    // Find
+    var find = repo.Find(x => x.Name == "Big sale");
+    find.OrderId.ShouldEqual(expectedOrderId);
+
+    // Add multiple new orders
+    var newOrders = new List<Order> { 
+        new Order { Name = "New Order 2" }, 
+        new Order { Name = "New Order 3" }, 
+        new Order { Name = "New Order 4" }
+    };
+    repo.Add(newOrders);
+
+    // FindAll
+    var orders = repo.FindAll(x => x.Name.StartsWith("New Order"));
+    orders.Count().ShouldEqual(3);
 
 SharpRepository includes additional sample usages and implementation details in the SharpRepository.Samples, SharpRepository.Tests.Integration and SharpRepository.Tests projects. 
