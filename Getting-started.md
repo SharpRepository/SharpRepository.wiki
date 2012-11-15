@@ -67,4 +67,6 @@ Next you can query your repository to find an entity or multiple entities.
     var orders = repo.FindAll(x => x.Name.StartsWith("New Order"));
     orders.Count().ShouldEqual(3);
 
+    orders = repo.FindAll(x => x.OrderId < 3);
+    orders.Count().ShouldEqual(2);
 SharpRepository includes additional sample usages and implementation details in the SharpRepository.Samples, SharpRepository.Tests.Integration and SharpRepository.Tests projects. 
