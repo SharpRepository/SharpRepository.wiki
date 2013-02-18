@@ -75,3 +75,7 @@ Next you can query your repository to find an entity or multiple entities.
     allOrders.Count().ShouldEqual(4);
 
 SharpRepository includes additional sample usages and implementation details in the SharpRepository.Samples, SharpRepository.Tests.Integration and SharpRepository.Tests projects. 
+
+## Configuration Options
+
+For more information on creating your repository instance and the options that are available, check out this blog post: [http://www.fairwaytech.com/2013/02/sharprepository-configuration/](http://www.fairwaytech.com/2013/02/sharprepository-configuration/)
