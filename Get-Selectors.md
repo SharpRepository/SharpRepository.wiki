@@ -33,3 +33,5 @@ The selector is an optional parameter that is available when calling Get, Find, 
     orderName = repo.Find(x => x.OrderId == 2, x => x.Name);
     var anonymousTypes = repo.GetAll(x => new { Name = x.Name, IsExpensiveOrder = x.Total > 100.0 });
     var viewModels = repo.FindAll(x => x.OrderId < 5, x => new OrderViewModel() { Name = x.Name, IsExpensiveOrder = x.Total > 100.0 });
+
+Hopefully the code examples are self explanatory.
