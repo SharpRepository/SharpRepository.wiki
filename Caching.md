@@ -49,3 +49,45 @@ Each repository type has an optional constructor parameter that accepts an ICach
     // same but using Memcached instead
     repos = new Ef5Repository<Order>(new TestObjectEntities("connection string here"),
                                             new TimeoutCachingStrategy<Order>(300, new MemcachedCachingProvider()));
+
+Hopefully this gives you an idea of the different combinations you can do with strategies and providers.  Each strategy and provider has slightly different options that are specific to them, so you might need to reference the source code, or just follow intellisense to get an idea of what is needed for each.
+
+Here are a few misc. things that can be done involving caching with your repository. You can check to see if cache was used after a query was run, and turn enable/disable the cache for specific queries as needed.
+
+    var items = repos.GetAll();
+
+    // see if the cache was used for this last query
+    var wasCacheUsed = repos.CacheUsed;
+
+    // disable cache for now
+    repos.CachingEnabled = false;
+
+    // make sure to hit the database and not use cache on this query
+    items = repos.GetAll();
+
+    // turn caching back on for the next query
+    repos.CachingEnabled = true;
+
+## Configuration
+
+If you are using the configuration files for loading your repositories via RepositoryFactory or inheriting from ConfigurationBasedRepository (see the [configuration page for more info](https://github.com/SharpRepository/SharpRepository/wiki/Configuration)), here is some info on the caching configuration parts.
+
+When you install SharpRepository via NuGet it will put a basic configuration in place in your Web.config or App.config files for you so that you just need to customize it.  Here is an example using Entity Framework with standard caching and the default InMemory provider.
+
+  <sharpRepository>
+    <repositories>
+      <repository name="ef5Repository" connectionString="MyEntities" cachingStrategy="standardCachingStrategy" dbContextType="Fairway.Data.MyEntities, Fairway.Data" factory="SharpRepository.Ef5Repository.Ef5ConfigRepositoryFactory, SharpRepository.Ef5Repository" />
+    </repositories>
+    <cachingProviders></cachingProviders>
+    <cachingStrategies>
+      <cachingStrategy name="standardCachingStrategy" generational="true" writeThrough="true" factory="SharpRepository.Repository.Caching.StandardConfigCachingStrategyFactory, SharpRepository.Repository" />
+      <cachingStrategy name="timeoutCachingStrategy" timeout="300" factory="SharpRepository.Repository.Caching.TimeoutConfigCachingStrategyFactory, SharpRepository.Repository" />
+      <cachingStrategy name="noCaching" factory="SharpRepository.Repository.Caching.NoCachingConfigCachingStrategyFactory, SharpRepository.Repository" />
+    </cachingStrategies>
+  </sharpRepository>
+
+On the repository element, we have defined a cachingStrategy attribute that uses the name of the cachingStrategy element we want to use for this repository.  This allows us to define multiple repositories that point to different cachingStrategies, this allowing for different implementations within our code.
+
+Since no caching provider is defined we are using the default InMemory provider.  If we wanted to use a different one, we would set the cachingProvider attribute on the repository element using the name of the cachingProvider we define.
+
+You see that <cachingProviders> is empty by default.  If you install the SharpRepository.Caching.Memcached package via NuGet it will install that cachingProvider element in your configuration file for you that you can then reference.
