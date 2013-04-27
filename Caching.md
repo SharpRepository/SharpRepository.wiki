@@ -74,17 +74,18 @@ If you are using the configuration files for loading your repositories via Repos
 
 When you install SharpRepository via NuGet it will put a basic configuration in place in your Web.config or App.config files for you so that you just need to customize it.  Here is an example using Entity Framework with standard caching and the default InMemory provider.
 
-  <sharpRepository>
-    <repositories>
-      <repository name="ef5Repository" connectionString="MyEntities" cachingStrategy="standardCachingStrategy" dbContextType="Fairway.Data.MyEntities, Fairway.Data" factory="SharpRepository.Ef5Repository.Ef5ConfigRepositoryFactory, SharpRepository.Ef5Repository" />
-    </repositories>
-    <cachingProviders></cachingProviders>
-    <cachingStrategies>
-      <cachingStrategy name="standardCachingStrategy" generational="true" writeThrough="true" factory="SharpRepository.Repository.Caching.StandardConfigCachingStrategyFactory, SharpRepository.Repository" />
-      <cachingStrategy name="timeoutCachingStrategy" timeout="300" factory="SharpRepository.Repository.Caching.TimeoutConfigCachingStrategyFactory, SharpRepository.Repository" />
-      <cachingStrategy name="noCaching" factory="SharpRepository.Repository.Caching.NoCachingConfigCachingStrategyFactory, SharpRepository.Repository" />
-    </cachingStrategies>
-  </sharpRepository>
+	  <sharpRepository>
+		<repositories>
+		  <repository name="ef5Repository" connectionString="MyEntities" cachingStrategy="standardCachingStrategy" dbContextType="Fairway.Data.MyEntities, Fairway.Data" factory="SharpRepository.Ef5Repository.Ef5ConfigRepositoryFactory, SharpRepository.Ef5Repository" />
+		</repositories>
+		<cachingProviders></cachingProviders>
+		<cachingStrategies>
+		  <cachingStrategy name="standardCachingStrategy" generational="true" writeThrough="true" factory="SharpRepository.Repository.Caching.StandardConfigCachingStrategyFactory, SharpRepository.Repository" />
+		  <cachingStrategy name="timeoutCachingStrategy" timeout="300" factory="SharpRepository.Repository.Caching.TimeoutConfigCachingStrategyFactory, SharpRepository.Repository" />
+		  <cachingStrategy name="noCaching" factory="SharpRepository.Repository.Caching.NoCachingConfigCachingStrategyFactory, SharpRepository.Repository" />
+		</cachingStrategies>
+	  </sharpRepository>
+
 
 On the repository element, we have defined a cachingStrategy attribute that uses the name of the cachingStrategy element we want to use for this repository.  This allows us to define multiple repositories that point to different cachingStrategies, this allowing for different implementations within our code.
 
