@@ -1,1 +1,29 @@
-Coming soon
+## 1.3.6
+Released: June 24, 2013
+
+Features/Enhancements:
+* Ability to sort by multiple properties
+* Manual clearing of cache on a repository or across all repositories
+
+Bug Fixes:
+* Updated MongoDbRepository to use the mapping information to discover the proper id and BSON type [@MikeCer](https://github.com/MikeCer)
+
+## 1.3.5
+Released: May 23, 2013
+
+Features/Enhancements:
+* Using syntax for disabling cache for a block of code
+
+Bug Fixes:
+* Calling Get() with a selector would bring back stale data when the original item was updated
+
+## 1.3.2
+Released: May 15, 2013
+
+Features/Enhancements:
+* Ability to change the default conventions used, for example, the primary key naming convention used
+* Multiple levels deep for FetchStrategy include statement using predicate
+
+Bug Fixes:
+* Missing FetchStrategy pass through on some Find methods [@yilativ](https://github.com/yilativ)
+* Not caching paging total items properly
