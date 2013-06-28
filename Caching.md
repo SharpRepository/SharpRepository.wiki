@@ -60,13 +60,11 @@ Here are a few misc. things that can be done involving caching with your reposit
     var wasCacheUsed = repos.CacheUsed;
 
     // disable cache for now
-    repos.CachingEnabled = false;
-
-    // make sure to hit the database and not use cache on this query
-    items = repos.GetAll();
-
-    // turn caching back on for the next query
-    repos.CachingEnabled = true;
+    using (repos.DisableCaching())
+    {
+        // make sure to hit the database and not use cache on this query
+        items = repos.GetAll();
+    }
 
 ## Configuration
 
