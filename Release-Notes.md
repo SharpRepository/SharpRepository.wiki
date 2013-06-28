@@ -27,3 +27,12 @@ Features/Enhancements:
 Bug Fixes:
 * Missing FetchStrategy pass through on some Find methods [@yilativ](https://github.com/yilativ)
 * Not caching paging total items properly
+
+## 1.3.1
+Released: April 12, 2013
+
+Features/Enhancements:
+* Add TryGet, TryFind and Exists methods
+
+Bug Fixes:
+* TimeoutCachingStrategy was not properly caching Get calls
