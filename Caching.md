@@ -52,7 +52,7 @@ Each repository type has an optional constructor parameter that accepts an ICach
 
 Hopefully this gives you an idea of the different combinations you can do with strategies and providers.  Each strategy and provider has slightly different options that are specific to them, so you might need to reference the source code, or just follow intellisense to get an idea of what is needed for each.
 
-Here are a few misc. things that can be done involving caching with your repository. You can check to see if cache was used after a query was run, and turn enable/disable the cache for specific queries as needed.
+Here are a few misc. things that can be done involving caching with your repository. You can check to see if cache was used after a query was run, and disable caching for specific queries as needed.
 
     var items = repos.GetAll();
 
