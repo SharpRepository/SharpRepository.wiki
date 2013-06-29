@@ -90,3 +90,29 @@ On the repository element, we have defined a cachingStrategy attribute that uses
 Since no caching provider is defined we are using the default InMemory provider.  If we wanted to use a different one, we would set the cachingProvider attribute on the repository element using the name of the cachingProvider we define.
 
 You see that <cachingProviders> is empty by default.  If you install the SharpRepository.Caching.Memcached package via NuGet it will install that cachingProvider element in your configuration file for you that you can then reference.
+
+## Clearing Cache
+
+When using caching you may need to clear out the cache when making changes to the database that were not done through the repository.  This is especially true when using the write-through caching of the StandardCachingStrategy.  Since it keeps an individual entity in cache, if you edit or delete an entity by going directly at the database, SharpRepository will not know that that entity has been updated or deleted and will still have it in cache and therefore serve it up stale data when requested.
+
+If you need to clear out a cache for a specific implementation of a repository (e.g. the repository handling the Contact entity) then all you need to do is call the ClearCache() on that repository like so:
+
+    repository.ClearCache();
+
+Now, if you'd like to clear out the cache across all the repository types then things are a little more complicated (but not much).  
+
+A little background first.  SharpRepository does not keep track of all the cache keys that are being used, and therefore can't just loop through all of the keys in cache and remove the items one by one.  So we use a little trick.  Each cache key is prefixed with a counter value that we can increment in order to essentially "clear out" the previous cached items, in the sense that they won't be found and will eventually be cleaned out by the caching provider as they get old.  I mention this because this presents an issue of where to store that counter.  If you are using caching on just a single server environment, then we can simply use a static class to manage this without a problem.  If you are using a distributed cache like memcached because you are using SharpRepository in the cloud or on a server farm, then we can't do that since the static class will be different per server.  Therefore, we must use the cache itself to store this counter.
+
+Now why did I tell you all that?  Because in order to have the ability to clear out all of the cached items, instead of going through your repositories one by one and calling ClearCache() (which you can do if you'd like), you will need to let SharpRepository know which type of environment you are in.  You would typically set the CachePrefixManager in your Global.asax, or App_Start code.  Here is how you do that:
+
+    // we are on a single server 
+    Cache.CachePrefixManager = new SingleServerCachingPrefixManager();
+
+    // if in a distributed environment, then we must also tell SharpRepository what caching provider to use
+    Cache.CachePrefixManager = new MultiServerCachePrefixManager(new MemcachedCachingProvider());
+
+    // now that SharpRepository knows how to handle the caching prefix, we can call the ClearAll() without getting an exception
+    Cache.ClearAll();
+
+Note: if you try to call Cache.ClearAll() without first setting the CachePrefixManager you will receive an exception letting you know that you need to configure it first.
+    
