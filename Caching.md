@@ -116,3 +116,16 @@ Now why did I tell you all that?  Because in order to have the ability to clear 
 
 Note: if you try to call Cache.ClearAll() without first setting the CachePrefixManager you will receive an exception letting you know that you need to configure it first.
     
+## Warnings
+
+When using caching you need to be aware of some things and understand what is going on.  When caching an entity that has foreign key relationships to other entities, you need to be careful about accessing the cached foreign key entities as they may be stale.  As an example, let's say you have a User entity which has multiple Address entities attached to it.  When your User entity gets cached, it will also cached the Addresses for that entity since there is an Addresses property on the User object.  
+
+If you update an Address object through the your IRepository<Address, int> repository, it won't automatically update the cache for the User object that it is attached to.  Therefore, if you get the User object from cache, the Address entities may be the old version that was cached originally.
+
+We are hoping to solve this issue in the future, but for now, be careful, and when in doubt you can always go to the Address directly, or disable caching for your call to get the User like so:
+
+    using (repos.DisableCaching())
+    {
+        repos.Get(userId);
+    }
+
