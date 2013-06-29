@@ -116,6 +116,44 @@ Now why did I tell you all that?  Because in order to have the ability to clear 
 
 Note: if you try to call Cache.ClearAll() without first setting the CachePrefixManager you will receive an exception letting you know that you need to configure it first.
     
+## Partitioning
+
+When using a generational caching approach, as the StandardCachingStrategy does for queries, the cache is "cleared" whenever there is an update to the database table for that repository.  This means that the caching will have a benefit when there are more reads than writes.  Partitioning allows you to be a little bit smarter about when the cache gets "cleared" out.
+
+Let's say that you have a blog where each post has zero or more comments attached to it.  The Comment table has a PostId foreign key that holds the relationship back to the Post table.  With a normal StandardCachingStrategy, each time a new comment is added to the Comment table, the repository for Comments is cleared out and the next query will always hit the database.  By partitioning the cache on the PostId, we can allow the queries that get all of the Comments for a particular Post to live in cache longer and only be cleared out when a new comment on that particular Post is added.
+
+Here is some code to show how to do this:
+
+	// use the basic standard caching
+	var commentRepository = new Ef5Repository<Comment, int>(dbContext, new StandardCachingStrategy<Comment, int>());
+
+	// get all comments for post 1
+	var comments = commentRepository.FindAll(x => x.PostId == 1);
+
+	// adding a comment to post 2, will clear out the cached results of the previous query
+	commentRepository.Add(new Comment() { PostId = 2, Comment = "some comment" });
+
+	// this will not be in cache and will do a query against the backend
+	comments = commentRepository.FindAll(x => x.PostId == 1);
+
+	// commentRepository.CacheUsed will equal false
+
+	// since we are always getting comments based on the Post,
+	//	let's be smarter and setup a caching partition on the PostId
+	//	the third generic type is the type of the partition property
+	commentRepository = new Ef5Repository<Comment, int>(dbContext, new StandardCachingStrategyWithPartition<Comment, int, int>());
+
+	// get all comments for post 1
+	comments = commentRepository.FindAll(x => x.PostId == 1);
+
+	// adding a comment to post 2, will not clear out the cached results of the previous query since it is for a different partition
+	commentRepository.Add(new Comment() { PostId = 2, Comment = "some comment" });
+
+	// this will be in cache still
+	comments = commentRepository.FindAll(x => x.PostId == 1);
+
+	// commentRepository.CacheUsed will equal true
+
 ## Warnings
 
 When using caching you need to be aware of some things and understand what is going on.  When caching an entity that has foreign key relationships to other entities, you need to be careful about accessing the cached foreign key entities as they may be stale.  As an example, let's say you have a User entity which has multiple Address entities attached to it.  When your User entity gets cached, it will also cached the Addresses for that entity since there is an Addresses property on the User object.  
@@ -128,4 +166,3 @@ We are hoping to solve this issue in the future, but for now, be careful, and wh
     {
         repos.Get(userId);
     }
-
