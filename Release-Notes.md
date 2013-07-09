@@ -1,3 +1,10 @@
+## 1.3.6.10
+Released: July 8th, 2013
+
+Bug Fixes:
+* Fixed issue where Ef5 DbContext was not properly instantiated by the Ioc container configured using the RepositoryDependencyResolver
+* More improvements to MongoDbRepository and the primary key mapping [@MikeCer](https://github.com/MikeCer)
+
 ## 1.3.6
 Released: June 24, 2013
 
