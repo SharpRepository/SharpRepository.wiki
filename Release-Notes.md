@@ -1,3 +1,9 @@
+## 1.3.6.15
+Released: July 21st, 2013
+
+Bug Fixes:
+* Fixed issue when using a multi-level string for the sorting properting in SortingOptions<>.  Now it works with a string like "Address.ZipCode" for sorting
+
 ## 1.3.6.10
 Released: July 8th, 2013
 
