@@ -8,6 +8,9 @@ Features/Enhancements:
 Bug Fixes:
 * Fixed issue Ninject binding extensions in SharpRepository.Ioc.Ninject
 
+Breaking Change:
+* We removed the ability to enumerate over the repository itself.  We decided that this was confusing as it made available LINQ methods from IEnumerable that might confuse people into thinking those were done on the server side.
+
 ## 1.3.6.15
 Released: July 21st, 2013
 
