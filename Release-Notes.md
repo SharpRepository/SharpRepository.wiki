@@ -1,3 +1,13 @@
+## 1.4
+Released: Auguest 19th, 2013
+
+Features/Enhancements:
+* Aggregate query methods for GroupBy, Count, LongCount, Min, Max, Sum and Average
+* Added Autofac register extensions in SharpRepository.Ioc.Autofac
+
+Bug Fixes:
+* Fixed issue Ninject binding extensions in SharpRepository.Ioc.Ninject
+
 ## 1.3.6.15
 Released: July 21st, 2013
 
