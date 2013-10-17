@@ -79,3 +79,9 @@ SharpRepository includes additional sample usages and implementation details in 
 ## Configuration Options
 
 For more information on creating your repository instance and the options that are available, check out this blog post: [http://www.fairwaytech.com/2013/02/sharprepository-configuration/](http://www.fairwaytech.com/2013/02/sharprepository-configuration/)
+
+## Have Questions?
+
+Please use the google group for SharpRepository:
+* sharprepository@googlegroups.com
+* https://groups.google.com/d/forum/sharprepository
