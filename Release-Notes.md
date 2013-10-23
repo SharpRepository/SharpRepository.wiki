@@ -1,5 +1,15 @@
+## 1.4.1
+Released: October 22, 2013
+
+Features/Enhancements:
+* Added ability to delete multiple entities with a query
+* Added EntityType and KeyType properties to IRepository
+
+Notes:
+* We are deprecating SharpRepository.Ef5Repository in favor of the new SharpRepository.EfRepository.  This is really just a name change at this point.  Since EntityFramework 6 was released as a new version of the EntityFramework package instead of a new package completely it doesn't make sense to maintain two packages for EF5 and EF6 when they will be the same.  So having a packaged named EfRepository that supports EntityFramework 5 or greater is not confusing like using Ef5Repository while actually using EF6 behind the scenes.  The new NuGet package is located here: https://www.nuget.org/packages/SharpRepository.EfRepository/
+
 ## 1.4
-Released: Auguest 19th, 2013
+Released: August 19th, 2013
 
 Features/Enhancements:
 * Aggregate query methods for GroupBy, Count, LongCount, Min, Max, Sum and Average
