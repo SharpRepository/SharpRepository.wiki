@@ -1,3 +1,9 @@
+## 1.4.1.2
+Released: October 29, 2013
+
+Bug Fixes:
+* Fixed timeout caching issue where the cache was not expiring as expected
+
 ## 1.4.1
 Released: October 22, 2013
 
