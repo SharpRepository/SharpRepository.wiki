@@ -1,3 +1,16 @@
+## 1.4.6
+Released: January 12, 2014
+
+Features/Enhancements:
+* Added hooks into SharpRepository lifecycle events via aspect attributes
+* Added package SharpRepository.Logging to add looging support via Common.Logging
+* Added IoC support for SimpleInjector [@bbqchickenrobot](https://github.com/bbqchickenrobot)
+* ConfigurationBasedRepository can now accept a configuration object [@skittle](https://github.com/skittle)
+* Pre-release beta versions of Azure Blob and Table repositories (no NuGet packages yet as they are in beta)
+
+Bug Fixes:
+* Fix EF Delete error when entity pulled from cache
+
 ## 1.4.1.2
 Released: October 29, 2013
 
