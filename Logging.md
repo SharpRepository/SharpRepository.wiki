@@ -8,4 +8,4 @@
 
 ## More Info
 
-[Coming soon]
+* [SharpRepository Hooks](http://fairwaytech.com/2014/01/getting-your-hooks-into-sharprepository/)
