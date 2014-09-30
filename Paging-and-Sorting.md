@@ -50,7 +50,7 @@ Paging is basically an extension on sorting.  For paging you need to provide the
     // get the total results to decide if there should be a next link for pagination display
     var totalItems = pagingOptions.TotalItems;
     
-    // 20 results per page, get me page 1 sorted by OrderDate descending, then name
+    // 20 results per page, get me page 2 sorted by OrderDate descending, then name
     pagingOptions = new PagingOptions<Order, DateTime>(2, 20, x => x.OrderDate, isDescending: true)
     pagingOptions.ThenSortBy(x => x.Name);
     var pageTwoOrders = repo.GetAll(pagingOptions);
