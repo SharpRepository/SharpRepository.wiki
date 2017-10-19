@@ -8,7 +8,7 @@ Before getting into the code for loading up a repository via configuration setti
 The caching strategy tells the repository the rules for caching.
 The caching provider on the other hand is the specific cache technology that is used.
 
-## Create from CONFIGURATION OBJECT
+## Create from configuration object
 You can create a SharpRepositoryConfiguration object and use that to create your repository.  The SharpRepositoryConfiguration object allows you to build a “profile” and then when you create a specific repository you can choose which “profile” to use.  I think that the code below will help show what I mean.
 ```
 var config = new SharpRepositoryConfiguration();
