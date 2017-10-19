@@ -35,21 +35,63 @@ The same basic structure as the configuration object can be used in your Web.con
 Here is an example of what the configuration used above would look like in your configuration file:
 
 ```
-  <sharpRepository>
-    <repositories default="ef5">
-      <repository name="ef5" connectionString="DefaultConnection" factory="SharpRepository.Ef5Repository.Ef5ConfigRepositoryFactory, SharpRepository.Ef5Repository"  />
-      <repository name="inmemory" factory="SharpRepository.Repository.InMemoryRepositoryFactory, SharpRepository.Repository" cachingStrategy="standard" cachingProvider="memcached" />
-    </repositories>
-    <cachingProviders default="inmemory">
-      <cachingProvider name="inmemory" factory="SharpRepository.Repository.Caching.InMemoryConfigCachingProviderFactory, SharpRepository.Repository" />
-      <cachingProvider name="memcached" factory="SharpRepository.Caching.Memcached.MemCachedConfigCachingProviderFactory, SharpRepository.Caching.Memcached" />
-    </cachingProviders>
-    <cachingStrategies default="timeout">
-      <cachingStrategy name="standard" generational="true" writeThrough="true" factory="SharpRepository.Repository.Caching.StandardConfigCachingStrategyFactory, SharpRepository.Repository" />
-      <cachingStrategy name="timeout" timeout="30" factory="SharpRepository.Repository.Caching.TimeoutConfigCachingStrategyFactory, SharpRepository.Repository" />
-      <cachingStrategy name="none" factory="SharpRepository.Repository.Caching.NoCachingConfigCachingStrategyFactory, SharpRepository.Repository" />
-    </cachingStrategies>
-  </sharpRepository>
+{
+ "sharpRepository": {
+    "repositories": {
+      "default": "inMemoryNoCaching",
+      "inMemory": {
+        "factory": "SharpRepository.InMemoryRepository.InMemoryConfigRepositoryFactory, SharpRepository.InMemoryRepository"
+      },
+      "efCoreRepos": {
+        "factory": "SharpRepository.EfCoreRepository.EfCoreConfigRepositoryFactory, SharpRepository.EfCoreRepository",
+        "connectionString": "EfCoreConnectionString",
+        "dbContextType": "SharpRepository.Tests.TestObjects.TestObjectContext, SharpRepository.Tests",
+        "cachingStrategy": "timeout"
+      },
+      "inMemoryNoCaching": {
+        "factory": "SharpRepository.InMemoryRepository.InMemoryConfigRepositoryFactory, SharpRepository.InMemoryRepository",
+        "cachingStrategy": "none",
+        "cachingProvider": "noCachingProvider"
+      }
+    },
+    "cachingProviders": {
+      "default": "inMemoryProvider",
+      "inMemoryProvider": {
+        "factory": "SharpRepository.Repository.Caching.InMemoryConfigCachingProviderFactory, SharpRepository.Repository"
+      },
+      "noCachingProvider": {
+        "factory": "SharpRepository.Repository.Caching.NoCachingConfigCachingProviderFactory, SharpRepository.Repository"
+      }
+    },
+    "cachingStrategies": {
+      "default": "standard",
+      "standard": {
+        "factory": "SharpRepository.Repository.Caching.StandardConfigCachingStrategyFactory, SharpRepository.Repository",
+        "generational": "true",
+        "writeThrough": "false"
+      },
+      "timeout": {
+        "factory": "SharpRepository.Repository.Caching.TimeoutConfigCachingStrategyFactory, SharpRepository.Repository",
+        "timeout": "200"
+      },
+      "none": {
+        "factory": "SharpRepository.Repository.Caching.NoCachingConfigCachingStrategyFactory, SharpRepository.Repository"
+      }
+    }
+  },
+  "sharpRepository2": {
+    "repositories": {
+      "efCore": {
+        "factory": "SharpRepository.EfCoreRepository.EfCoreConfigRepositoryFactory, SharpRepository.EfCoreRepository",
+        "connectionString": "EfCoreConnectionString",
+        "dbContextType": "SharpRepository.Tests.TestObjects.TestObjectContext, SharpRepository.Tests"
+      },
+      "inMem": {
+        "factory": "SharpRepository.InMemoryRepository.InMemoryConfigRepositoryFactory, SharpRepository.InMemoryRepository"
+      }
+    }
+  }
+}
 ```
 
 Then in your C# code, you would load them up with the similar calls to RepositoryFactory.GetInstance like so:
