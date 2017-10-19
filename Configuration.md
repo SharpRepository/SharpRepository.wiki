@@ -10,7 +10,10 @@ The caching provider on the other hand is the specific cache technology that is 
 
 ## Create from CONFIGURATION OBJECT
 You can create a SharpRepositoryConfiguration object and use that to create your repository.  The SharpRepositoryConfiguration object allows you to build a “profile” and then when you create a specific repository you can choose which “profile” to use.  I think that the code below will help show what I mean.
-
+```
+Ciao ciao
+Ciao
+```
 `            var config = new SharpRepositoryConfiguration();`
             `config.AddRepository(new Ef5RepositoryConfiguration("ef5", "DefaultConnection")); // EF repository named ef5 using the DefaultConnection connection string`
             `config.AddRepository(new InMemoryRepositoryConfiguration("inmemory", "standard", "memcached")); // InMemoryRepository named default using the none CachingStrategy`
