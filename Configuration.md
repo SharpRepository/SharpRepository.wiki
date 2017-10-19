@@ -54,8 +54,10 @@ Here is an example of what the configuration used above would look like in your 
 
 Then in your C# code, you would load them up with the similar calls to RepositoryFactory.GetInstance like so:
 
-`var userRepos = RepositoryFactory.GetInstance<User, int>(); // uses the Ef5Repository since it's the default`
-`var orderRepos = RepositoryFactory.GetInstance<Order, int>("inmemory"); // uses InMemoryRepository with Standard caching strategy and memcached`
+```
+var userRepos = RepositoryFactory.GetInstance<User, int>(); // uses the Ef5Repository since it's the default
+var orderRepos = RepositoryFactory.GetInstance<Order, int>("inmemory"); // uses InMemoryRepository with Standard caching strategy and memcached
+```
 This is a much better approach than using the configuration objects because if you need to make a change, like changing your caching or changing from an InMemoryRepository during your prototyping phase to an Ef5Repository, you can just edit your config file and there is no need for a recompile.
 
 ## SharpRepository 1.5
