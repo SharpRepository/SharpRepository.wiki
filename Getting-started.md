@@ -4,14 +4,16 @@
 
 `SharpRepository.Repository` is the core of our application, you need a specific implementation in order to use it.
 
-`Install-Package SharpRepository.EfRepository`
-`Install-Package SharpRepository.EfCoreRepository -Prerelease` 
-`Install-Package SharpRepository.MongoDbRepository`
-`Install-Package SharpRepository.InMemoryRepository`
-`Install-Package SharpRepository.CacheRepository`
-`Install-Package SharpRepository.XmlRepository`
-`Install-Package SharpRepository.RavenDbRepository`
-`Install-Package SharpRepository.Db4oRepository`
+```
+Install-Package SharpRepository.EfRepository
+Install-Package SharpRepository.EfCoreRepository -Prerelease
+Install-Package SharpRepository.MongoDbRepository
+Install-Package SharpRepository.InMemoryRepository
+Install-Package SharpRepository.CacheRepository
+Install-Package SharpRepository.XmlRepository
+Install-Package SharpRepository.RavenDbRepository
+Install-Package SharpRepository.Db4oRepository
+```
 
 ## Configure ASP.NET MVC 5 and ASP.NET Core Applications
 
