@@ -1,6 +1,7 @@
 # Configuration Options
 
 .NET core make a whide usage of DependencyInjections and creates a new standard for file configurations, that can't be easyly place in old app.config / web.config files and well be replaced by json files.
+Every package come with sample json file with sample configurations in it
 
 ## Configuration overview
 Before getting into the code for loading up a repository via configuration settings it will be helpful to understand the SharpRepository hierarchy.  Each repository has a specific type of backend that it queries (e.g. InMemory, Entity Framework, RavenDb, MongoDb, Db4o,  Xml, etc.), a caching strategy (e.g. None, Standard, Timeout), and a caching provider (e.g. Memory, memcached, Azure, etc.).
