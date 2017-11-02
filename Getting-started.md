@@ -1,5 +1,51 @@
 # Getting Started
 
+## Install from Nuget
+
+`SharpRepository.Repository` is the core of our application, you need a specific implementation in order to use it.
+
+`Install-Package SharpRepository.EfRepository`
+`Install-Package SharpRepository.EfCoreRepository -Prerelease` 
+`Install-Package SharpRepository.MongoDbRepository`
+`Install-Package SharpRepository.InMemoryRepository`
+`Install-Package SharpRepository.CacheRepository`
+`Install-Package SharpRepository.XmlRepository`
+`Install-Package SharpRepository.RavenDbRepository`
+`Install-Package SharpRepository.Db4oRepository`
+
+## Configure ASP.NET MVC 5 and ASP.NET Core Applications
+
+All IoC plugins will register in your default containers
+
+iRepository<> and iCompoundRepository<> interfaces are resolved to the implementation you configured.
+
+In MVC (Core and not) projects all Controllers constructors by default will resolve your correct repository.
+
+### ASP.NET MVC5 and WebApi
+`Install-Package SharpRepository.Ioc.Mvc -Prerelease`
+Installs StructureMap and Mvc and WebApi as DependencyResolver.
+
+Edit your Global.asax.cs file, and add in your Application_Start method
+
+a line like `MvcDependencyResolver.ForRepositoriesUseSharpRepository("repository.json", "sharpRepository");`
+
+where "repository.json" is your json repository configuration and "sharpRepository" is the section inside.
+
+### ASP.NET Core Applications
+All Core applications uses Microsoft.DependencyInjection services, configured with StructureMap 
+`Install-Package SharpRepository.Ioc.Microsoft.DependencyInjection -Prerelease`
+
+in your Startup.cs file add return services.UseSharpRepository(..) and change ConfigureServices return type from void to IServiceProvider 
+```
+ public IServiceProvider ConfigureServices(IServiceCollection services)
+        {
+            services.AddMvc();
+            return services.UseSharpRepository(Configuration.GetSection("sharpRepository"));
+        }
+```
+
+where "sharpRepository" is the SharpRepository name in your "appsettings.json" file
+
 ## How do I use SharpRepository?
 
 Start by defining your entity type, e.g. Order, which will be managed by the repository.
@@ -73,6 +119,5 @@ For more information on creating your repository instance and the options that a
 
 ## Have Questions?
 
-Please use the google group for SharpRepository:
-* sharprepository@googlegroups.com
-* https://groups.google.com/d/forum/sharprepository
+Please use the GitHub issues:
+* https://github.com/SharpRepository/SharpRepository/issues
