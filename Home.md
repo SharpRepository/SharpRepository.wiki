@@ -6,7 +6,7 @@ New to SharpRepository? Check out the [[Getting Started]] page first.
 
 ## General Features
 
-* Entity Framework, RavenDb, MongoDb, Db4o, Xml and InMemory Implementations
+* Entity Framework 6, Entity Framework Core 1 and 2, RavenDb, MongoDb, Db4o, Xml and InMemory Implementations
 * AppFabric, Memcached and System.Runtime.Caching Caching Options
 * Caching strategy implementations include Write-Through Caching, Generational Caching, as well as a simple Timeout Caching approach
 * Traits which promote Interface Segregation Principle (ISP)
@@ -14,4 +14,4 @@ New to SharpRepository? Check out the [[Getting Started]] page first.
 * Batching
 
 ## Samples
-The source code contains includes unit tests, integration tests and additional samples. To view, download the source code, open the SharpRepository.sln solution and review the following projects: SharpRepository.Samples, SharpRepository.Tests.Integration and SharpRepository.Tests.
+The source code contains includes unit tests, integration tests and additional samples. To view, download the source code, open the SharpRepository.sln solution and review the following projects: SharpRepository.Samples, SharpRepository.Samples.MvcCore, SharpRepository.Samples.MVC5, SharpRepository.Tests.Integration and SharpRepository.Tests.
