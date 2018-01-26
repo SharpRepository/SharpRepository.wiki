@@ -4,6 +4,7 @@
 
 `SharpRepository.Repository` is the core of our application, you need a specific implementation in order to use it.
 
+
 ```
 Install-Package SharpRepository.EfRepository -Prerelease
 Install-Package SharpRepository.EfCoreRepository -Prerelease
@@ -15,15 +16,32 @@ Install-Package SharpRepository.RavenDbRepository -Prerelease
 Install-Package SharpRepository.Db4oRepository -Prerelease
 ```
 
+now you can instatiate your repository, for instance:
 
+    new InMemoryRepository<Order>();
 
-## Configure ASP.NET MVC 5 and ASP.NET Core Applications
+## Configure
 
-All IoC plugins will register in your default containers
+You can create manually your configuration with `SharpRepositoryConfiguration` class and pass it to `RepositoryFactory` methods.
 
-IRepository<> and ICompoundRepository<> interfaces are resolved to the implementation you configured.
+The best way is using dependency resolution, using our IoC plugins will register in your containers `IRepository<>` and `ICompoundRepository<>` interfaces with the configuration you provide.
 
 In MVC (Core and not) projects all Controllers constructors by default will resolve your correct repository.
+
+We provide a json configuration reader for your configuration.
+`SharpRepository.Repository` package puts in your project a file called `repository.default.json` with an example of all advanced settings, each single implementation package then places an other json file with the specific options of your implementation.
+
+You can get your configuration object with from json file with this code:
+
+    var config = new ConfigurationBuilder()
+        .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+        .AddJsonFile(jsonConfigurationFileName)
+        .Build();
+
+    var section = config.GetSection(sharpRepositoryConfigurationSectionName);
+    ISharpReposiotoryConfiguration sharpConfig = RepositoryFactory.BuildSharpRepositoryConfiguation(section);
+
+But the most common usage is with MVC projects where configuration, as we see, is really simple!
 
 ### ASP.NET MVC5 and WebApi
 `Install-Package SharpRepository.Ioc.Mvc -Prerelease`
@@ -33,7 +51,7 @@ Edit your `Global.asax.cs` file, and add in your `Application_Start` method
 
 a line like `MvcDependencyResolver.ForRepositoriesUseSharpRepository("repository.json", "sharpRepository");`
 
-where "repository.json" is your json repository configuration and "sharpRepository" is the section inside.
+where `repository.json` is your json repository configuration and `sharpRepository` is the section inside.
 
 Here there's a [Sample MVC5 project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.MVC5)
 
@@ -42,13 +60,12 @@ All Core applications uses Microsoft.DependencyInjection services, configured wi
 `Install-Package SharpRepository.Ioc.Microsoft.DependencyInjection -Prerelease`
 
 in your Startup.cs file add return services.UseSharpRepository(..) and change ConfigureServices return type from void to IServiceProvider 
-```
- public IServiceProvider ConfigureServices(IServiceCollection services)
-        {
-            services.AddMvc();
-            return services.UseSharpRepository(Configuration.GetSection("sharpRepository"));
-        }
-```
+
+    public IServiceProvider ConfigureServices(IServiceCollection services)
+    {
+        services.AddMvc();
+        return services.UseSharpRepository(Configuration.GetSection("sharpRepository"));
+    }
 
 where "sharpRepository" is the SharpRepository name in your "appsettings.json" file.
 
@@ -58,14 +75,19 @@ Here there's a [Sample MVC Core project](https://github.com/SharpRepository/Shar
 
 Start by defining your entity type, e.g. Order, which will be managed by the repository.
 
-    ```public class Order
+    public class Order
     {
        public int OrderId { get; set; }
        public string Name { get; set; }
-    }```
+    }
+
 Once you have your Order type, and a reference to SharpRepository, you can instantiate your generic repository of type Order. In the example here, we're using the InMemoryRepository implementation. 
 
     var repo = new InMemoryRepository<Order>();
+
+ or using your dependency resolver or our Factory
+    
+    var repo = RepositoryFactory.GetInstance<User, int>(config);
 
 The most basic repository operations are CRUD (create, read, update, delete). 
 
