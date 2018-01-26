@@ -27,9 +27,9 @@ In MVC (Core and not) projects all Controllers constructors by default will reso
 
 ### ASP.NET MVC5 and WebApi
 `Install-Package SharpRepository.Ioc.Mvc -Prerelease`
-Installs StructureMap and Mvc and WebApi as DependencyResolver.
+Installs StructureMap as DependencyResolver for Mvc and WebApi.
 
-Edit your Global.asax.cs file, and add in your Application_Start method
+Edit your `Global.asax.cs` file, and add in your `Application_Start` method
 
 a line like `MvcDependencyResolver.ForRepositoriesUseSharpRepository("repository.json", "sharpRepository");`
 
@@ -58,12 +58,11 @@ Here there's a [Sample MVC Core project](https://github.com/SharpRepository/Shar
 
 Start by defining your entity type, e.g. Order, which will be managed by the repository.
 
-    public class Order    
+    ```public class Order
     {
        public int OrderId { get; set; }
        public string Name { get; set; }
-    }
-
+    }```
 Once you have your Order type, and a reference to SharpRepository, you can instantiate your generic repository of type Order. In the example here, we're using the InMemoryRepository implementation. 
 
     var repo = new InMemoryRepository<Order>();
