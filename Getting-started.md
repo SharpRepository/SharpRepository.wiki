@@ -24,10 +24,6 @@ now you can instatiate your repository, for instance:
 
 You can create manually your configuration with `SharpRepositoryConfiguration` class and pass it to `RepositoryFactory` methods.
 
-The best way is using dependency resolution, using our IoC plugins will register in your containers `IRepository<>` and `ICompoundRepository<>` interfaces with the configuration you provide.
-
-In MVC (Core and not) projects all Controllers constructors by default will resolve your correct repository.
-
 We provide a json configuration reader for your configuration.
 `SharpRepository.Repository` package puts in your project a file called `repository.default.json` with an example of all advanced settings, each single implementation package then places an other json file with the specific options of your implementation.
 
@@ -41,7 +37,9 @@ You can get your configuration object with from json file with this code:
     var section = config.GetSection(sharpRepositoryConfigurationSectionName);
     ISharpReposiotoryConfiguration sharpConfig = RepositoryFactory.BuildSharpRepositoryConfiguation(section);
 
-But the most common usage is with MVC projects where configuration, as we see, is really simple!
+The best way is using dependency resolution, using our IoC plugins will register in your containers `IRepository<>` and `ICompoundRepository<>` interfaces with the configuration you provide.
+
+But the most common usage is with MVC projects where configuration, as we see, is really simple and automatically your correct implementation will be passed to your Controller constructors!
 
 ### ASP.NET MVC5 and WebApi
 `Install-Package SharpRepository.Ioc.Mvc -Prerelease`
