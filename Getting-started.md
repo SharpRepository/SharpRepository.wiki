@@ -5,21 +5,23 @@
 `SharpRepository.Repository` is the core of our application, you need a specific implementation in order to use it.
 
 ```
-Install-Package SharpRepository.EfRepository
+Install-Package SharpRepository.EfRepository -Prerelease
 Install-Package SharpRepository.EfCoreRepository -Prerelease
-Install-Package SharpRepository.MongoDbRepository
-Install-Package SharpRepository.InMemoryRepository
-Install-Package SharpRepository.CacheRepository
-Install-Package SharpRepository.XmlRepository
-Install-Package SharpRepository.RavenDbRepository
-Install-Package SharpRepository.Db4oRepository
+Install-Package SharpRepository.MongoDbRepository -Prerelease
+Install-Package SharpRepository.InMemoryRepository -Prerelease
+Install-Package SharpRepository.CacheRepository -Prerelease
+Install-Package SharpRepository.XmlRepository -Prerelease
+Install-Package SharpRepository.RavenDbRepository -Prerelease
+Install-Package SharpRepository.Db4oRepository -Prerelease
 ```
+
+
 
 ## Configure ASP.NET MVC 5 and ASP.NET Core Applications
 
 All IoC plugins will register in your default containers
 
-iRepository<> and iCompoundRepository<> interfaces are resolved to the implementation you configured.
+IRepository<> and ICompoundRepository<> interfaces are resolved to the implementation you configured.
 
 In MVC (Core and not) projects all Controllers constructors by default will resolve your correct repository.
 
@@ -32,6 +34,8 @@ Edit your Global.asax.cs file, and add in your Application_Start method
 a line like `MvcDependencyResolver.ForRepositoriesUseSharpRepository("repository.json", "sharpRepository");`
 
 where "repository.json" is your json repository configuration and "sharpRepository" is the section inside.
+
+Here there's a [Sample MVC5 project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.MVC5)
 
 ### ASP.NET Core Applications
 All Core applications uses Microsoft.DependencyInjection services, configured with StructureMap 
@@ -46,7 +50,9 @@ in your Startup.cs file add return services.UseSharpRepository(..) and change Co
         }
 ```
 
-where "sharpRepository" is the SharpRepository name in your "appsettings.json" file
+where "sharpRepository" is the SharpRepository name in your "appsettings.json" file.
+
+Here there's a [Sample MVC Core project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.CoreMvc)
 
 ## How do I use SharpRepository?
 
