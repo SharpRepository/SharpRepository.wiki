@@ -6,10 +6,10 @@
 
 
 ```
-Install-Package SharpRepository.EfRepository -Prerelease
-Install-Package SharpRepository.EfCoreRepository -Prerelease
-Install-Package SharpRepository.MongoDbRepository -Prerelease
-Install-Package SharpRepository.InMemoryRepository -Prerelease
+Install-Package SharpRepository.EfRepository
+Install-Package SharpRepository.EfCoreRepository
+Install-Package SharpRepository.MongoDbRepository
+Install-Package SharpRepository.InMemoryRepository
 Install-Package SharpRepository.CacheRepository -Prerelease
 Install-Package SharpRepository.XmlRepository -Prerelease
 Install-Package SharpRepository.RavenDbRepository -Prerelease
