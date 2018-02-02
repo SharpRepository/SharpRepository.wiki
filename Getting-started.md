@@ -42,7 +42,7 @@ The best way is using dependency resolution, using our IoC plugins will register
 But the most common usage is with MVC projects where configuration, as we see, is really simple and automatically your correct implementation will be passed to your Controller constructors!
 
 ### ASP.NET MVC5 and WebApi
-`Install-Package SharpRepository.Ioc.Mvc -Prerelease`
+`Install-Package SharpRepository.Ioc.Mvc`
 Installs StructureMap as DependencyResolver for Mvc and WebApi.
 
 Edit your `Global.asax.cs` file, and add in your `Application_Start` method
@@ -55,7 +55,7 @@ Here there's a [Sample MVC5 project](https://github.com/SharpRepository/SharpRep
 
 ### ASP.NET Core Applications
 All Core applications uses Microsoft.DependencyInjection services, configured with StructureMap 
-`Install-Package SharpRepository.Ioc.Microsoft.DependencyInjection -Prerelease`
+`Install-Package SharpRepository.Ioc.Microsoft.DependencyInjection`
 
 in your Startup.cs file add return services.UseSharpRepository(..) and change ConfigureServices return type from void to IServiceProvider 
 
