@@ -8,6 +8,7 @@
 * [[Paging and Sorting]]
 
 ## A little more advanced
+* [[Custom-Repositories]]
 * [[Caching]]
 * [[Conventions]]
 * [[Hooks]]
