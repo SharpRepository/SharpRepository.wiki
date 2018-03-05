@@ -8,6 +8,7 @@
 * [[Paging and Sorting]]
 
 ## A little more advanced
+* [[EF Includes]]
 * [[Custom-Repositories]]
 * [[Caching]]
 * [[Conventions]]
