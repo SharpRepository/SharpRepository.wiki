@@ -34,7 +34,7 @@ or using specification
 var spec = new Specification<Contract>(obj => obj.Employee.Name == "Jeff");
 spec.FetchStrategy = new GenericFetchStrategy<Contract>();
 spec.FetchStrategy
-                .Include(x => x.Employee);
+                .Include(x => x.Employee)
                 .Include(x => x.Owners.First().Address);
 repository.FindAll(spec);
 ```
