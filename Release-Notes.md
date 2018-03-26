@@ -1,11 +1,9 @@
-## 2.0.2
+## 2.0.3
 Released: 2 Feb 2018
 Features/Enhancements:
-* Supports of .NET Standard 2.0, 1.3, .NET Framework 4.5.1
-* json file configuration
-* Added EfCoreRepository
-* Added Ioc.Mvc
-* Added Ioc.Microsoft.DependencyInjection
+* MongoDb updates and fixes
+* Updated Ioc.Autofac
+* Updated Ioc.Unity
 
 ## 2.0.1-beta1
 Released: 2017
