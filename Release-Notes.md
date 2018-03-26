@@ -1,3 +1,30 @@
+## 2.0.2
+Released: 2 Feb 2018
+Features/Enhancements:
+* Supports of .NET Standard 2.0, 1.3, .NET Framework 4.5.1
+* json file configuration
+* Added EfCoreRepository
+* Added Ioc.Mvc
+* Added Ioc.Microsoft.DependencyInjection
+
+## 2.0.1-beta1
+Released: 2017
+Features/Enhancements:
+* Supports of .NET Standard 2.0, 1.3, .NET Framework 4.5.1
+* json file configuration
+* Added EfCoreRepository
+* Added Ioc.Mvc
+* Added Ioc.Microsoft.DependencyInjection
+
+## 1.5.0.2
+Released:  25 Jul 2017
+Features/Enhancements:
+* Required .NET Framework 4.5.2
+* IoC StructureMap now supports version 4.5 and instantiates all constructors
+
+Bug Fixes:
+* Fix EF Delete error when entity pulled from cache
+
 ## 1.4.6
 Released: January 12, 2014
 
