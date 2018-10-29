@@ -17,7 +17,7 @@ Let's first start off with some code examples and then talk through specific poi
     var descendingOrders = repo.GetAll(new SortingOptions<Order, DateTime>(x => x.OrderDate, isDescending: true));
 
     // get all orders by Name ascending
-    var ascendingOrdersByName = repo.GetAll(new SortingOptions<Order, string>(x => x.Name);
+    var ascendingOrdersByName = repo.GetAll(new SortingOptions<Order, string>(x => x.Name));
 
     // find all orders within the last week, ordered by total amount
     var minDate = DateTime.Now.AddDays(-7);
