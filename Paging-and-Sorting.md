@@ -44,8 +44,8 @@ Instead of passing in a second generic and using an expression you can just send
 Paging is basically an extension on sorting.  For paging you need to provide the page number, number of results per page, and sorting options.  So instead of using a SortOptions object you will define and use PagingOptions with GetAll or FindAll.
 
     // 20 results per page, get me page 1 sorted by OrderDate descending
-    var pagingOptions = new PagingOptions<Order, DateTime>(1, 20, x => x.OrderDate, isDescending: true)
-    var pageOneOrders = repo.GetAll(pagingOptions )
+    var pagingOptions = new PagingOptions<Order, DateTime>(1, 20, x => x.OrderDate, isDescending: true);
+    var pageOneOrders = repo.GetAll(pagingOptions);
 
     // get the total results to decide if there should be a next link for pagination display
     var totalItems = pagingOptions.TotalItems;
