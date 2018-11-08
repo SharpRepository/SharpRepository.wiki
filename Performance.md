@@ -1,3 +1,4 @@
+Generally .NET Core 2.1, as promised, is quite faster, but not how expected. Access to disk to read configuration with .NET Framework is sensibly faster.
 
 ## Running each test 250.000 times
 
