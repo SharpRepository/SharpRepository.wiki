@@ -4,7 +4,7 @@
 ### .NET Core 2.1
 ----------------------------------------------------
 Direct Creation: [new InMemoryRepository()]
-   419,0705 ms total -- 0,001676282 avg ms per req
+> 419,0705 ms total -- 0,001676282 avg ms per req
 
 Custom repo hardcoded: [UserRepository : InMemoryRepository<User,int>]
    426,1627 ms total -- 0,0017046508 avg ms per req
