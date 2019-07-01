@@ -4,17 +4,22 @@
 
 `SharpRepository.Repository` is the core of our application, you need a specific implementation in order to use it.
 
+For Entity Framework 6 repository you have to install `SharpRepository.EfRepository` with command
 
 ```
 Install-Package SharpRepository.EfRepository
-Install-Package SharpRepository.EfCoreRepository
-Install-Package SharpRepository.MongoDbRepository
-Install-Package SharpRepository.InMemoryRepository
-Install-Package SharpRepository.CacheRepository -Prerelease
-Install-Package SharpRepository.XmlRepository -Prerelease
-Install-Package SharpRepository.RavenDbRepository -Prerelease
-Install-Package SharpRepository.Db4oRepository -Prerelease
 ```
+
+
+*  SharpRepository.EfRepository 
+*  SharpRepository.EfCoreRepository
+*  SharpRepository.MongoDbRepository
+*  SharpRepository.InMemoryRepository
+*  SharpRepository.CacheRepository -Prerelease
+*  SharpRepository.XmlRepository -Prerelease [Documentation](XmlRepositoryDocumentation)
+*  SharpRepository.RavenDbRepository -Prerelease
+*  SharpRepository.Db4oRepository -Prerelease
+
 
 now you can instatiate your repository, for instance:
 
