@@ -7,6 +7,9 @@
 * [[Get Selectors]]
 * [[Paging and Sorting]]
 
+## Implementations
+* [[XmlRepository Documentation]]
+
 ## A little more advanced
 * [[EF Lazy Loading]]
 * [[Custom-Repositories]]
