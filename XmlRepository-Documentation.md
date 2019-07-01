@@ -36,5 +36,5 @@ The only option to configure is `directory` where to save xmls, remember that Xm
 As all serializer you will encounter some issues with models. You can find some tricks [here](https://docs.microsoft.com/it-it/dotnet/standard/serialization/controlling-xml-serialization-using-attributes) 
 
 Common practices are:
-* Remove or add [XmlIgnore] to inverse navigation properties
+* Remove or add `[XmlIgnore]` to inverse navigation properties
 * Use `List<>` or array instead of instances (`IEnumerable`, `ICollection`) in "many" relationships
