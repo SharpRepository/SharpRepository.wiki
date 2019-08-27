@@ -16,7 +16,7 @@ Install-Package SharpRepository.EfRepository
 *  SharpRepository.MongoDbRepository
 *  SharpRepository.InMemoryRepository
 *  SharpRepository.CacheRepository -Prerelease
-*  SharpRepository.XmlRepository -Prerelease [Documentation](XmlRepositoryDocumentation)
+*  SharpRepository.XmlRepository [Documentation](XmlRepositoryDocumentation)
 *  SharpRepository.RavenDbRepository -Prerelease
 *  SharpRepository.Db4oRepository -Prerelease
 
