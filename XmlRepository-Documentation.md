@@ -4,7 +4,7 @@ This implementation persist data in Xml files using the library [System.Xml.Seri
 
 ## Install
 
-`Install-Package SharpRepository.XmlRepository -Prerelease`
+`Install-Package SharpRepository.XmlRepository`
 
 ## Configuration
 
