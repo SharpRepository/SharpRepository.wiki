@@ -82,7 +82,7 @@ so you need to:
 
 ```
 Install-Package Autofac.Extensions.DependencyInjection
-Install-Package SharpRepository.Ioc.Autofac
+Install-Package SharpRepository.Ioc.Autofac --Prerelease
 ```
 
 in `Program.cs` you have to configure with `.UseServiceProviderFactory(new AutofacServiceProviderFactory())` your `IHostBuilder`
