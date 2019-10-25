@@ -58,8 +58,9 @@ where `repository.json` is your json repository configuration and `sharpReposito
 
 Here there's a [Sample MVC5 project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.MVC5)
 
-### ASP.NET Core Applications
-All Core applications uses Microsoft.DependencyInjection services, configured with StructureMap 
+### ASP.NET Core 2.0 Applications
+ASP.NET Core 2.0 applications can use Microsoft.DependencyInjection services, installing with this package you can auto integrate StructureMap in one single row.
+
 `Install-Package SharpRepository.Ioc.Microsoft.DependencyInjection`
 
 in your Startup.cs file add return services.UseSharpRepository(..) and change ConfigureServices return type from void to IServiceProvider 
@@ -73,6 +74,32 @@ in your Startup.cs file add return services.UseSharpRepository(..) and change Co
 where "sharpRepository" is the SharpRepository name in your "appsettings.json" file.
 
 Here there's a [Sample MVC Core project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.CoreMvc)
+
+### ASP.NET Core 3.0 Applications
+New Microsoft.DependencyInjection 3.0 has some breaking change, you must use a [supported DI Resolver](https://docs.microsoft.com/it-it/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-3.0#default-service-container-replacement), for instance [Autofac](https://autofaccn.readthedocs.io/en/latest/integration/aspnetcore.html#asp-net-core-3-0-and-generic-hosting).
+
+so you need to:
+
+```
+Install-Package Autofac.Extensions.DependencyInjection
+Install-Package SharpRepository.Ioc.Autofac
+```
+
+in `Program.cs` you have to configure with `.UseServiceProviderFactory(new AutofacServiceProviderFactory())` your `IHostBuilder`
+
+in `Startup.cs` you have to add
+
+```
+        public void ConfigureContainer(ContainerBuilder builder)
+        {
+            builder.RegisterSharpRepository(Configuration.GetSection("sharpRepository"), "efCore"); // for Ef Core
+        }
+```
+where you can add Autofac rules, including our `RegisterSharpRepository` configuration
+
+at the end of `Configure` method you must setup respository dependency resolver adding `RepositoryDependencyResolver.SetDependencyResolver(app.ApplicationServices);`
+
+Here there's a [Sample MVC Core 3.0 project](https://github.com/SharpRepository/SharpRepository/tree/develop/SharpRepository.Samples.Core3Mvc)
 
 ## How do I use SharpRepository?
 
