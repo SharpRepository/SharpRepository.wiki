@@ -1,3 +1,10 @@
+## 2.1.0-prerelease
+Released: 25 Oct 2019
+Features/Enhancements:
+* ASP.NET Core 3.0 DependencyResolver support
+* EntityFramework Core 3.0
+* EntityFramework 6.3
+
 ## 2.0.3
 Released: 2 Feb 2018
 Features/Enhancements:
