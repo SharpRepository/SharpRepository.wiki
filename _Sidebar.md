@@ -12,6 +12,7 @@
 
 ## A little more advanced
 * [[EF Lazy Loading]]
+* [[EF AsNoTraking]]
 * [[Custom-Repositories]]
 * [[Caching]]
 * [[Conventions]]
