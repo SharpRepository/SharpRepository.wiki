@@ -7,6 +7,6 @@ As of version 1.4.6, SharpRepository provides hooks into the lifecycle for queri
 
 Check out the following articles that provide more details.
 
-* [Getting your hooks into SharpRepository](http://fairwaytech.com/2014/01/getting-your-hooks-into-sharprepository/)
-* [Simple auditing with SharpRepository](http://fairwaytech.com/2014/01/simple-auditing-as-a-cross-cutting-concern-with-sharprepository/)
-* [Soft delete as a cross-cutting conern](http://fairwaytech.com/2014/01/soft-delete-as-a-cross-cutting-concern-with-sharprepository/)
+* [Getting your hooks into SharpRepository](https://web.archive.org/web/20190827200603/https://blog.fairwaytech.com/2014/01/getting-your-hooks-into-sharprepository)
+* [Simple auditing with SharpRepository](https://web.archive.org/web/20190827200603/https://blog.fairwaytech.com/2014/01/simple-auditing-as-a-cross-cutting-concern-with-sharprepository)
+* [Soft delete as a cross-cutting conern](https://web.archive.org/web/20150317100239/http://fairwaytech.com/2014/01/soft-delete-as-a-cross-cutting-concern-with-sharprepository/)
